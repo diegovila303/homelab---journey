@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Homelab Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f6f1;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #e05a2b;
+    background: #fdeee6;
+    border: 1px solid #f5c4a0;
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 1.2rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+
+  header h1 span {
+    color: #e05a2b;
+  }
+
+  header p {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, #e05a2b, #f5a87a);
+    margin: 2rem auto;
+    border-radius: 2px;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1.5rem 2rem;
+    background: white;
+    border-top: 1px solid #ede9e0;
+    border-bottom: 1px solid #ede9e0;
+    margin-bottom: 4rem;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #e05a2b;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  .timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #e0dbd0;
+    transform: translateX(-50%);
+  }
+
+  .entry {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+    align-items: flex-start;
+  }
+
+  .entry:nth-child(odd) { flex-direction: row; }
+  .entry:nth-child(even) { flex-direction: row-reverse; }
+
+  .entry-card {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid #ede9e0;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .entry-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+  }
+
+  .entry-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e05a2b;
+    border: 3px solid #f8f6f1;
+    position: absolute;
+    left: 50%;
+    top: 1.5rem;
+    transform: translateX(-50%);
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  .entry-dot.future { background: #d4cfc5; }
+  .entry-spacer { flex: 1; }
+
+  .entry-date {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e05a2b;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .entry-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+  }
+
+  .entry-desc {
+    font-size: 0.88rem;
+    color: #777;
+    line-height: 1.65;
+  }
+
+  .entry-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-done { background: #eaf3de; color: #3B6D11; }
+  .tag-next { background: #fdeee6; color: #e05a2b; }
+  .tag-future { background: #f1efe8; color: #5F5E5A; }
+
+  .entry-card.future-card {
+    background: #fafaf8;
+    border: 1px dashed #d4cfc5;
+  }
+
+  .entry-card.future-card .entry-title,
+  .entry-card.future-card .entry-desc { color: #aaa; }
+  .entry-card.future-card .entry-date { color: #bbb; }
+
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid #ede9e0;
+    background: white;
+  }
+
+  footer p { font-size: 0.85rem; color: #999; }
+  footer strong { color: #e05a2b; font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .timeline::before { left: 20px; }
+    .entry, .entry:nth-child(even) { flex-direction: column; padding-left: 50px; }
+    .entry-dot { left: 20px; top: 1.2rem; }
+    .entry-spacer { display: none; }
+    .stats-bar { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Proyecto personal · 2025–2026</div>
+  <h1>Mi <span>Homelab</span><br>Journey</h1>
+  <p>El camino desde cero hasta tener mi propio servidor doméstico funcionando.</p>
+  <div class="divider"></div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Guías creadas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">0%</div>
+    <div class="stat-label">Hardware listo</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2026</div>
+    <div class="stat-label">Año del arranque</div>
+  </div>
+</div>
+
+<div class="timeline">
+
+  <div class="entry">
+    <div class="entry-card">
+      <div class="entry-date">Marzo 2025</div>
+      <div class="entry-title">Primer contacto con el homelab</div>
+      <div class="entry-desc">Empecé a investigar qué es un NAS doméstico, qué software existe y qué conocimientos necesitaría para montarlo.</div>
+      <span class="entry-tag tag-done">Completado</span>
+    </div>
+    <div class="entry-dot"></div>
+    <div class="entry-spacer"></div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-spacer"></div>
+    <div class="entry-dot"></div>
+    <div class="entry-card">
+      <div class="entry-date">Marzo 2025</div>
+      <div class="entry-title">Guías de referencia</div>
+      <div class="entry-desc">Creé mis propias guías de Homelab/NAS y Linux básico para tenerlas siempre a mano durante el proceso.</div>
+      <span class="entry-tag tag-done">Completado</span>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-card">
+      <div class="entry-date">Marzo 2026</div>
+      <div class="entry-title">Dashboard y página web</div>
+      <div class="entry-desc">Diseñé el dashboard del homelab y esta página de seguimiento del proyecto. Aprendiendo mientras construyo.</div>
+      <span class="entry-tag tag-done">Completado</span>
+    </div>
+    <div class="entry-dot"></div>
+    <div class="entry-spacer"></div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-spacer"></div>
+    <div class="entry-dot"></div>
+    <div class="entry-card">
+      <div class="entry-date">Próximamente</div>
+      <div class="entry-title">Elegir y conseguir hardware</div>
+      <div class="entry-desc">Decidir entre Raspberry Pi 5 o mini PC con N100. Buscar discos duros reutilizables por casa o en Wallapop.</div>
+      <span class="entry-tag tag-next">Siguiente paso</span>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-card future-card">
+      <div class="entry-date">Pendiente</div>
+      <div class="entry-title">Instalar el sistema operativo</div>
+      <div class="entry-desc">TrueNAS Scale o Debian, primer arranque del servidor, configuración básica de red.</div>
+      <span class="entry-tag tag-future">Por hacer</span>
+    </div>
+    <div class="entry-dot future"></div>
+    <div class="entry-spacer"></div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-spacer"></div>
+    <div class="entry-dot future"></div>
+    <div class="entry-card future-card">
+      <div class="entry-date">Pendiente</div>
+      <div class="entry-title">Docker y primeros servicios</div>
+      <div class="entry-desc">Montar Nextcloud, Jellyfin y Portainer. Primer self-hosting real funcionando en casa.</div>
+      <span class="entry-tag tag-future">Por hacer</span>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-card future-card">
+      <div class="entry-date">Pendiente</div>
+      <div class="entry-title">Acceso remoto con Tailscale</div>
+      <div class="entry-desc">Configurar VPN para acceder al homelab desde cualquier lugar de forma segura y sin abrir puertos.</div>
+      <span class="entry-tag tag-future">Por hacer</span>
+    </div>
+    <div class="entry-dot future"></div>
+    <div class="entry-spacer"></div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-spacer"></div>
+    <div class="entry-dot future"></div>
+    <div class="entry-card future-card">
+      <div class="entry-date">Pendiente</div>
+      <div class="entry-title">Dominio público y Cloudflare Tunnel</div>
+      <div class="entry-desc">Exponer servicios al exterior con dominio propio, certificado HTTPS y sin abrir puertos en el router.</div>
+      <span class="entry-tag tag-future">Por hacer</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Actualizado en <strong>Marzo 2026</strong> · Proyecto en progreso</p>
+</footer>
+
+</body>
+</html>
